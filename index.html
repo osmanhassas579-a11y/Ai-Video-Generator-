@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Video Idea Generator</title>
+  <style>
+    body {
+      background: #141414;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    button {
+      background: #8b5cf6;
+      color: white;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    #result {
+      margin-top: 30px;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>AI Video Idea Generator</h1>
+  <p>Generate creative ideas for short videos.</p>
+
+  <button onclick="generateIdea()">Generate Idea</button>
+
+  <p id="result"></p>
+
+  <script>
+    const ideas = [
+      "A Roblox player discovers a secret world.",
+      "A student wakes up with superpowers.",
+      "A mysterious door appears inside a school.",
+      "A robot tries to live like a human.",
+      "A gamer gets trapped inside a video game."
+    ];
+
+    function generateIdea() {
+      const random = Math.floor(Math.random() * ideas.length);
+      document.getElementById("result").textContent = ideas[random];
+    }
+  </script>
+
+</body>
+</html>
