@@ -3,26 +3,31 @@
 <head>
   <title>AI Video Idea Generator</title>
   <style>
-    body {
-      background: #141414;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 50px;
-    }
-    button {
-      background: #8b5cf6;
-      color: white;
-      padding: 15px 25px;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 18px;
-    }
-    #result {
-      margin-top: 30px;
-      font-size: 22px;
-    }
+const ideas = [
+  "A Roblox player discovers a secret world.",
+  "A student wakes up with superpowers.",
+  "A mysterious door appears inside a school.",
+  "A robot tries to live like a human.",
+  "A gamer gets trapped inside a video game.",
+  "A teenager discovers a time machine.",
+  "A village disappears overnight.",
+  "A player finds an abandoned Roblox server.",
+  "A mysterious stranger grants three wishes.",
+  "A student discovers a hidden underground city."
+];
+
+let remaining = [...ideas];
+
+function generateIdea() {
+  if (remaining.length === 0) {
+    remaining = [...ideas];
+  }
+
+  const random = Math.floor(Math.random() * remaining.length);
+  const idea = remaining.splice(random, 1)[0];
+
+  document.getElementById("result").textContent = idea;
+}
   </style>
 </head>
 <body>
